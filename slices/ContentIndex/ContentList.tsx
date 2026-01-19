@@ -5,6 +5,7 @@ import { asImageSrc, isFilled, Content } from "@prismicio/client";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MdArrowOutward } from "react-icons/md";
+import EmptyState from "./EmptyState";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,12 +134,16 @@ export default function ContentList({
 
   return (
     <>
-      <ul
-        ref={component}
-        className="grid border-b border-b-slate-100"
-        onMouseLeave={onMouseLeave}
-      >
-        {items.map((post, index) => (
+      {/* Se non ci sono elementi, mostra l'EmptyState, altrimenti mostra la lista */}
+      {items.length === 0 ? (
+        <EmptyState />
+      ) : (
+        <ul
+          ref={component}
+          className="grid border-b border-b-slate-100"
+          onMouseLeave={onMouseLeave}
+        >
+          {items.map((post, index) => (
           <li
             key={index}
             ref={(el) => { 
@@ -169,16 +174,17 @@ export default function ContentList({
           </li>
         ))}
 
-        {/* Hover element */}
-        <div
-          className="hover-reveal pointer-events-none absolute left-0 top-0 -z-10 h-80 w-[220px] rounded-lg bg-cover bg-center opacity-0 transition-[background] duration-300"
-          style={{
-            backgroundImage:
-              currentItem !== null ? `url(${contentImages[currentItem]})` : "",
-          }}
-          ref={revealRef}
-        ></div>
-      </ul>
+          {/* Hover element */}
+          <div
+            className="hover-reveal pointer-events-none absolute left-0 top-0 -z-10 h-80 w-[220px] rounded-lg bg-cover bg-center opacity-0 transition-[background] duration-300"
+            style={{
+              backgroundImage:
+                currentItem !== null ? `url(${contentImages[currentItem]})` : "",
+            }}
+            ref={revealRef}
+          ></div>
+        </ul>
+      )}
     </>
   );
 }
